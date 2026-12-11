@@ -39,6 +39,14 @@ droid-llm-16k --version
 PYTHONPATH=src python -m droid_llm_16k --version
 ```
 
+### 运行 15 秒前后对比演示
+
+无需准备真实 APK，运行自包含标准库演示脚本 [examples/run_demo.py](examples/run_demo.py)，会在临时目录生成合成的 4 KB 与 16 KB APK 及日志并展示退出码 `1`（`FAIL`）与 `0`（`PASS`）的对比：
+
+```bash
+python -B examples/run_demo.py
+```
+
 ### 执行发版前检查
 
 ```bash

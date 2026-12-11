@@ -39,6 +39,14 @@ Or run directly from the repository without installing:
 PYTHONPATH=src python -m droid_llm_16k --version
 ```
 
+### Run the 15-second before/after demo
+
+No real APK needed — run the self-contained stdlib demo script ([examples/run_demo.py](examples/run_demo.py)) to generate synthetic 4 KB vs 16 KB APKs and traces in a temporary directory and see exit `1` (`FAIL`) vs exit `0` (`PASS`):
+
+```bash
+python -B examples/run_demo.py
+```
+
 ### Run a pre-flight check
 
 ```bash
