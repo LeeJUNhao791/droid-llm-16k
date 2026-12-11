@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="droid-llm-16k pre-flight gate comparison: 4 KB unaligned FAIL vs 16 KB aligned PASS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="failHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b1219"/>
+      <stop offset="100%" stop-color="#271320"/>
+    </linearGradient>
+    <linearGradient id="passHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d2e26"/>
+      <stop offset="100%" stop-color="#112432"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="460" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="958" height="458" rx="15" fill="none" stroke="#24324d" stroke-width="1.5"/>
+
+  <!-- Title bar -->
+  <text x="32" y="42" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700">droid-llm-16k</text>
+  <text x="190" y="42" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">Offline Pre-Flight Gate for Android On-Device LLM Artifacts</text>
+  <rect x="772" y="22" width="156" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="850" y="39" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">v0.1.0-preview.1 · stdlib</text>
+
+  <!-- Left Card: FAIL -->
+  <g transform="translate(32, 68)">
+    <rect width="436" height="360" rx="12" fill="#0f172a" stroke="#7f1d1d" stroke-width="1.5"/>
+    <path d="M12 0 H424 A12 12 0 0 1 436 12 V52 H0 V12 A12 12 0 0 1 12 0 Z" fill="url(#failHeader)"/>
+    <circle cx="24" cy="26" r="6" fill="#ef4444"/>
+    <text x="40" y="31" fill="#fecaca" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">BEFORE — 4 KB Legacy + OOM + CPU Fallback</text>
+    <rect x="356" y="14" width="64" height="24" rx="6" fill="#dc2626"/>
+    <text x="388" y="30" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">EXIT 1</text>
+
+    <!-- Terminal block -->
+    <text x="20" y="78" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">$ droid-llm-16k check app-legacy.apk --model-mb 2600 \</text>
+    <text x="20" y="94" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">    --device-ram-gb 6 --context-len 8192 --trace adb.log</text>
+
+    <!-- Row 1: ELF -->
+    <rect x="18" y="112" width="400" height="62" rx="8" fill="#1e1522" stroke="#991b1b"/>
+    <text x="32" y="133" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">FAIL  ELF64 PT_LOAD &amp; ZIP Offset</text>
+    <text x="32" y="151" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">lib/arm64-v8a/libllama.so [llama.cpp/ggml]</text>
+    <text x="32" y="166" fill="#f87171" font-family="ui-monospace, Consolas, monospace" font-size="11">p_align = 0x1000 (4 KB) · zip offset 0x004a2c (unaligned)</text>
+
+    <!-- Row 2: Memory -->
+    <rect x="18" y="186" width="400" height="62" rx="8" fill="#1e1522" stroke="#991b1b"/>
+    <text x="32" y="207" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">FAIL  KV-Cache &amp; 16 KB Page RAM Estimate</text>
+    <text x="32" y="225" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">Est. Peak: 3,952 MiB / 2,765 MiB budget (142.9%)</text>
+    <text x="32" y="240" fill="#f87171" font-family="ui-monospace, Consolas, monospace" font-size="11">fp16 KV @ 8K ctx = 1,024 MiB -> high LMKD OOM risk</text>
+
+    <!-- Row 3: Trace -->
+    <rect x="18" y="260" width="400" height="62" rx="8" fill="#1e1522" stroke="#991b1b"/>
+    <text x="32" y="281" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">FAIL  Delegate Trace (Silent CPU Fallback)</text>
+    <text x="32" y="299" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">W/QnnDelegate: QNN delegate failed -> Falling back to CPU</text>
+    <text x="32" y="314" fill="#f87171" font-family="ui-monospace, Consolas, monospace" font-size="11">decode: 4.8 tok/s (CPU) · 2 fallback markers</text>
+
+    <text x="20" y="346" fill="#94a3b8" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11">Blocked before Play Console upload &amp; real-device OOM crashes.</text>
+  </g>
+
+  <!-- Right Card: PASS -->
+  <g transform="translate(492, 68)">
+    <rect width="436" height="360" rx="12" fill="#0f172a" stroke="#115e59" stroke-width="1.5"/>
+    <path d="M12 0 H424 A12 12 0 0 1 436 12 V52 H0 V12 A12 12 0 0 1 12 0 Z" fill="url(#passHeader)"/>
+    <circle cx="24" cy="26" r="6" fill="#10b981"/>
+    <text x="40" y="31" fill="#a7f3d0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">AFTER — 16 KB Aligned + Budgeted + NPU Active</text>
+    <rect x="356" y="14" width="64" height="24" rx="6" fill="#059669"/>
+    <text x="388" y="30" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">EXIT 0</text>
+
+    <!-- Terminal block -->
+    <text x="20" y="78" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">$ droid-llm-16k check app-16k.apk --model-mb 1800 \</text>
+    <text x="20" y="94" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="11">    --device-ram-gb 8 --kv-quant q8_0 --trace npu.log</text>
+
+    <!-- Row 1: ELF -->
+    <rect x="18" y="112" width="400" height="62" rx="8" fill="#0f2326" stroke="#0f766e"/>
+    <text x="32" y="133" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">PASS  ELF64 PT_LOAD &amp; ZIP Offset</text>
+    <text x="32" y="151" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">lib/arm64-v8a/libllama.so + libQnnHtp.so</text>
+    <text x="32" y="166" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="11">p_align = 0x4000 (16 KB) · zip offset 0x018000 (16K OK)</text>
+
+    <!-- Row 2: Memory -->
+    <rect x="18" y="186" width="400" height="62" rx="8" fill="#0f2326" stroke="#0f766e"/>
+    <text x="32" y="207" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">PASS  KV-Cache &amp; 16 KB Page RAM Estimate</text>
+    <text x="32" y="225" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">Est. Peak: 2,369 MiB / 3,686 MiB budget (64.3%)</text>
+    <text x="32" y="240" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="11">q8_0 KV @ 4K ctx = 272 MiB · 1,317 MiB headroom</text>
+
+    <!-- Row 3: Trace -->
+    <rect x="18" y="260" width="400" height="62" rx="8" fill="#0f2326" stroke="#0f766e"/>
+    <text x="32" y="281" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">PASS  Delegate Trace (QNN HTP NPU Active)</text>
+    <text x="32" y="299" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11">I/LiteRT: QNN HTP delegate initialized · 0 fallback markers</text>
+    <text x="32" y="314" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="11">prefill: 312.4 tok/s · decode: 28.7 tok/s</text>
+
+    <text x="20" y="346" fill="#94a3b8" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11">Ready for CI release gating with report.json + report.md.</text>
+  </g>
+</svg>

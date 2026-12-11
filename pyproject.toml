@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "droid-llm-16k"
+version = "0.1.0-preview.1"
+description = "Offline pre-flight gate for Android on-device LLM artifacts: 16 KB ELF/ZIP alignment, KV-cache RAM budget estimation, and delegate CPU-fallback trace probing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "droid-llm-16k contributors"}]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+droid-llm-16k = "droid_llm_16k.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["droid_llm_16k*"]
