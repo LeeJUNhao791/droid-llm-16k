@@ -12,3 +12,5 @@ venv/
 .ruff_cache/
 .DS_Store
 Thumbs.db
+.env*
+_validation/

@@ -1,0 +1,4 @@
+include README.zh-CN.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include examples/run_demo.py
+include tests/__init__.py tests/fixtures.py
+include docs/assets/droid-llm-16k-demo.svg docs/assets/droid-llm-16k-demo.gif
