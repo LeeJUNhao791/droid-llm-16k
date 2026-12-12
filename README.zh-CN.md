@@ -8,7 +8,9 @@
 
 **在发布端侧大模型 Android APK/AAB/AAR 之前，用一条离线 CLI 命令检查打包的 AI 推理原生库（`llama.cpp`、`ggml`、`LiteRT`、`TFLite`、`ONNX Runtime`、`QNN`、`MediaPipe`、`whisper.cpp`、`DJL tokenizer`）是否满足 16 KB ELF LOAD 对齐与未压缩 ZIP 偏移对齐，估算 16 KB 页填充与 KV-Cache 内存压力，并解析可选的 ADB/Delegate 运行日志以捕获静默回退 CPU 问题。**
 
-![droid-llm-16k 对比示意图](docs/assets/droid-llm-16k-demo.svg)
+![合成 APK 与日志上的实际 CLI 输出](docs/assets/droid-llm-16k-demo.gif)
+
+*实际安装后 CLI 输出的 15 秒剪辑回放，输入 APK 与日志均为合成样例。内存为静态估算，日志中的 tok/s 为合成数值，不是真实推理速度或设备 PSS 实测。[原流程示意图](docs/assets/droid-llm-16k-demo.svg)。*
 
 ---
 
@@ -73,6 +75,22 @@ droid-llm-16k check app-release.apk \
 | `0` | `pass` | 所有受检 AI 运行时 `.so` 均通过 16 KB ELF64 `PT_LOAD` 与未压缩 ZIP 对齐检查，静态内存估算在目标设备预算内（指定 `--model-mb` 时），且运行日志无静默 CPU 回退（指定 `--trace` 时）。 |
 | `1` | `fail` | 检测到 4 KB 对齐的 AI `.so`（`p_align < 0x4000`）、APK/AAB 未压缩 ZIP 偏移未对齐、静态内存估算超出预算，或日志中存在确认的静默 CPU 回退。 |
 | `2` | `unable` | 产物损坏/不可读、参数非法、`--out` 目录已存在，或启用 `--require-ai-runtime` 时未发现任何 AI 运行时 `.so`。 |
+
+---
+
+## 支持的 AI 运行时文件名分类
+
+| 分类 | 匹配的 `.so` 文件名（不区分大小写） |
+| --- | --- |
+| `llama.cpp/ggml` | `libllama*.so`、`libggml*.so`、`libmtmd*.so` |
+| `LiteRT/TFLite` | `liblitert*.so`、`libtensorflowlite*.so`、`libtflite*.so`、`libai_edge*.so` |
+| `ONNX Runtime` | `libonnxruntime*.so`、`libort*.so` |
+| `Qualcomm QNN` | `libqnn*.so`、`libhtp*.so`、`libsnpe*.so` |
+| `MediaPipe` | `libmediapipe*.so`、`libllm_inference_engine*.so`、`libtasks_genai*.so` |
+| `whisper.cpp` | `libwhisper*.so` |
+| `DJL tokenizer` | `libdjl_tokenizer*.so`、`libtokenizers*.so` |
+
+分类依据文件名，不证明库已加载或实际使用了对应推理后端。若还需让非 AI 的 64 位 `.so` 对齐失败阻断检查，可使用 `--include-non-ai`。
 
 ---
 

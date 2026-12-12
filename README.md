@@ -8,7 +8,9 @@ English | [简体中文](README.zh-CN.md)
 
 **Before shipping an on-device LLM APK/AAB/AAR, check in one offline CLI command whether bundled AI runtime native libraries (`llama.cpp`, `ggml`, `LiteRT`, `TFLite`, `ONNX Runtime`, `QNN`, `MediaPipe`, `whisper.cpp`, `DJL tokenizer`) pass 16 KB ELF LOAD alignment & uncompressed ZIP alignment, estimate 16 KB page-padding & KV-cache memory pressure against target device RAM, and parse optional ADB/delegate runtime traces for silent CPU fallback.**
 
-![droid-llm-16k demo comparison](docs/assets/droid-llm-16k-demo.svg)
+![Actual CLI output on synthetic APKs and runtime logs](docs/assets/droid-llm-16k-demo.gif)
+
+*15-second edited replay of actual installed CLI output on synthetic APKs and synthetic logs. RAM is a static estimate; logged tok/s values are synthetic, not measured inference or device PSS. [Illustrative overview](docs/assets/droid-llm-16k-demo.svg).*
 
 ---
 
