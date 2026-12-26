@@ -8,6 +8,8 @@ English | [简体中文](README.zh-CN.md)
 
 **Before shipping an on-device LLM APK/AAB/AAR, check in one offline CLI command whether bundled AI runtime native libraries (`llama.cpp`, `ggml`, `LiteRT`, `TFLite`, `ONNX Runtime`, `QNN`, `MediaPipe`, `whisper.cpp`, `DJL tokenizer`) pass 16 KB ELF LOAD alignment & uncompressed ZIP alignment, estimate 16 KB page-padding & KV-cache memory pressure against target device RAM, and parse optional ADB/delegate runtime traces for silent CPU fallback.**
 
+> Preview release (`v0.1.0-preview.2`): install in a fresh virtual environment (`droid-llm-16k --version` prints `droid-llm-16k 0.1.0-preview.2`).
+
 ![Actual CLI output on synthetic APKs and runtime logs](docs/assets/droid-llm-16k-demo.gif)
 
 *15-second edited replay of actual installed CLI output on synthetic APKs and synthetic logs. RAM is a static estimate; logged tok/s values are synthetic, not measured inference or device PSS. [Illustrative overview](docs/assets/droid-llm-16k-demo.svg).*
@@ -80,15 +82,17 @@ droid-llm-16k check app-release.apk \
 
 ## Supported AI Runtime Classifiers
 
-- `llama.cpp/ggml` (`libllama*.so`, `libggml*.so`, `libmtmd*.so`)
-- `LiteRT/TFLite` (`liblitert*.so`, `libtensorflowlite*.so`, `libtflite*.so`, `libai_edge*.so`)
-- `ONNX Runtime` (`libonnxruntime*.so`, `libort*.so`)
-- `Qualcomm QNN` (`libqnn*.so`, `libhtp*.so`, `libsnpe*.so`)
-- `MediaPipe` (`libmediapipe*.so`, `libllm_inference_engine*.so`, `libtasks_genai*.so`)
-- `whisper.cpp` (`libwhisper*.so`)
-- `DJL tokenizer` (`libdjl_tokenizer*.so`, `libtokenizers*.so`)
+| Family | Matched `.so` Filenames (case-insensitive) |
+| --- | --- |
+| `llama.cpp/ggml` | `libllama*.so`, `libggml*.so`, `libmtmd*.so` |
+| `LiteRT/TFLite` | `liblitert*.so`, `libtensorflowlite*.so`, `libtflite*.so`, `libai_edge*.so` |
+| `ONNX Runtime` | `libonnxruntime*.so`, `libort*.so` |
+| `Qualcomm QNN` | `libqnn*.so`, `libhtp*.so`, `libsnpe*.so` |
+| `MediaPipe` | `libmediapipe*.so`, `libllm_inference_engine*.so`, `libtasks_genai*.so` |
+| `whisper.cpp` | `libwhisper*.so` |
+| `DJL tokenizer` | `libdjl_tokenizer*.so`, `libtokenizers*.so` |
 
-Pass `--include-non-ai` if you also want non-AI 64-bit `.so` alignment failures to fail the gate.
+Classification is filename-based and does not prove a backend is loaded at runtime. Pass `--include-non-ai` if you also want non-AI 64-bit `.so` alignment failures to fail the gate.
 
 ---
 
@@ -108,6 +112,6 @@ python -B -m unittest discover -s tests -v
 
 ---
 
-## License
+## License & Governance
 
-[MIT](LICENSE)
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md), and [LICENSE](LICENSE) (MIT).

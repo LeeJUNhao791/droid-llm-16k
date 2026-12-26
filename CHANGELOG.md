@@ -2,6 +2,12 @@
 
 All notable changes to `droid-llm-16k` will be documented in this file.
 
+## [0.1.0-preview.2] - 2026-12-26
+
+### Added & Changed
+- **PEP 440 `pyproject.toml` normalization (`7ce2b0d`)**: Normalized packaging version metadata to PEP 440 (`0.1.0rc2` corresponding to `v0.1.0-preview.2`) and aligned `droid-llm-16k --version`, bilingual READMEs, and the overview SVG badge (`docs/assets/droid-llm-16k-demo.svg`).
+- **Full 8-piece community governance suite (`56657af` / PR #2 + release alignment)**: Completed the community governance suite with `CODE_OF_CONDUCT.md` (also packaged in `MANIFEST.in`) and `.github/ISSUE_TEMPLATE/feature_request.md` alongside `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `.github/ISSUE_TEMPLATE/bug_report.md`, and `.github/PULL_REQUEST_TEMPLATE.md`.
+
 ## [0.1.0-preview.1] - 2026-12-12
 
 ### Added

@@ -8,6 +8,8 @@
 
 **在发布端侧大模型 Android APK/AAB/AAR 之前，用一条离线 CLI 命令检查打包的 AI 推理原生库（`llama.cpp`、`ggml`、`LiteRT`、`TFLite`、`ONNX Runtime`、`QNN`、`MediaPipe`、`whisper.cpp`、`DJL tokenizer`）是否满足 16 KB ELF LOAD 对齐与未压缩 ZIP 偏移对齐，估算 16 KB 页填充与 KV-Cache 内存压力，并解析可选的 ADB/Delegate 运行日志以捕获静默回退 CPU 问题。**
 
+> 预览版（`v0.1.0-preview.2`）：建议在全新虚拟环境中安装体验（`droid-llm-16k --version` 输出 `droid-llm-16k 0.1.0-preview.2`）。
+
 ![合成 APK 与日志上的实际 CLI 输出](docs/assets/droid-llm-16k-demo.gif)
 
 *实际安装后 CLI 输出的 15 秒剪辑回放，输入 APK 与日志均为合成样例。内存为静态估算，日志中的 tok/s 为合成数值，不是真实推理速度或设备 PSS 实测。[原流程示意图](docs/assets/droid-llm-16k-demo.svg)。*
@@ -110,6 +112,6 @@ python -B -m unittest discover -s tests -v
 
 ---
 
-## 许可证
+## 许可证与社区治理
 
-[MIT](LICENSE)
+另见 [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、[CHANGELOG.md](CHANGELOG.md) 与 [LICENSE](LICENSE)（MIT）。
