@@ -1,14 +1,14 @@
 # droid-llm-16k
 
 [![CI](https://github.com/LeeJUNhao791/droid-llm-16k/actions/workflows/ci.yml/badge.svg)](https://github.com/LeeJUNhao791/droid-llm-16k/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/droid-llm-16k?include_prereleases)](https://github.com/LeeJUNhao791/droid-llm-16k/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/droid-llm-16k)](https://github.com/LeeJUNhao791/droid-llm-16k/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English | [简体中文](README.zh-CN.md)
 
 **Before shipping an on-device LLM APK/AAB/AAR, check in one offline CLI command whether bundled AI runtime native libraries (`llama.cpp`, `ggml`, `LiteRT`, `TFLite`, `ONNX Runtime`, `QNN`, `MediaPipe`, `whisper.cpp`, `DJL tokenizer`) pass 16 KB ELF LOAD alignment & uncompressed ZIP alignment, estimate 16 KB page-padding & KV-cache memory pressure against target device RAM, and parse optional ADB/delegate runtime traces for silent CPU fallback.**
 
-> Preview release (`v0.1.0-preview.2`): install in a fresh virtual environment (`droid-llm-16k --version` prints `droid-llm-16k 0.1.0-preview.2`).
+> Stable release [**v0.1.0**](https://github.com/LeeJUNhao791/droid-llm-16k/releases/tag/v0.1.0): install in a fresh virtual environment (`pip install --no-deps .` or `pip install -e .`); GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`, and `droid-llm-16k --version` prints `droid-llm-16k 0.1.0`.
 
 ![Actual CLI output on synthetic APKs and runtime logs](docs/assets/droid-llm-16k-demo.gif)
 

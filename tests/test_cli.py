@@ -34,7 +34,8 @@ class TestCliContract(unittest.TestCase):
             with self.assertRaises(SystemExit) as ctx:
                 main(["--version"])
         self.assertEqual(ctx.exception.code, 0)
-        self.assertIn(__version__, stdout.getvalue())
+        self.assertEqual(__version__, "0.1.0")
+        self.assertEqual(stdout.getvalue().strip(), "droid-llm-16k 0.1.0")
 
     def test_pass_with_json_and_out_dir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

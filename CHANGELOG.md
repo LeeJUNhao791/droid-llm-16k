@@ -2,6 +2,18 @@
 
 All notable changes to `droid-llm-16k` will be documented in this file.
 
+## [0.1.0] - 2026-12-30
+
+First stable SemVer release promoted from `v0.1.0-preview.2`.
+
+### Added & Changed
+- Promoted package and runtime version to stable `0.1.0` across `pyproject.toml` (`0.1.0rc2` -> `0.1.0` and Trove classifier `Development Status :: 4 - Beta`), `src/droid_llm_16k/__init__.py`, CLI `--version` (`droid-llm-16k 0.1.0`), JSON/Markdown report `tool_version`, and the overview SVG header badge (`docs/assets/droid-llm-16k-demo.svg`).
+- Updated `README.md` and `README.zh-CN.md` release badges and notes to target stable `v0.1.0` (`/releases/latest`) while preserving exact 117/117 bilingual line parity.
+- Added `.github/workflows/publish-pypi.yml` for PyPI and TestPyPI OIDC Trusted Publishing with unit test gating, `twine check`, and isolated wheel CLI `--version` smoke verification.
+
+### Verification
+- Verified offline via `PYTHONPATH=src python -B -m unittest discover -s tests -v` and `python -B examples/run_demo.py` against synthetic ELF64/APK/AAR fixtures and runtime traces.
+
 ## [0.1.0-preview.2] - 2026-12-26
 
 ### Added & Changed

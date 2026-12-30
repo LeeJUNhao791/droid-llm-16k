@@ -1,14 +1,14 @@
 # droid-llm-16k
 
 [![CI](https://github.com/LeeJUNhao791/droid-llm-16k/actions/workflows/ci.yml/badge.svg)](https://github.com/LeeJUNhao791/droid-llm-16k/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/droid-llm-16k?include_prereleases)](https://github.com/LeeJUNhao791/droid-llm-16k/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/droid-llm-16k)](https://github.com/LeeJUNhao791/droid-llm-16k/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | 简体中文
 
 **在发布端侧大模型 Android APK/AAB/AAR 之前，用一条离线 CLI 命令检查打包的 AI 推理原生库（`llama.cpp`、`ggml`、`LiteRT`、`TFLite`、`ONNX Runtime`、`QNN`、`MediaPipe`、`whisper.cpp`、`DJL tokenizer`）是否满足 16 KB ELF LOAD 对齐与未压缩 ZIP 偏移对齐，估算 16 KB 页填充与 KV-Cache 内存压力，并解析可选的 ADB/Delegate 运行日志以捕获静默回退 CPU 问题。**
 
-> 预览版（`v0.1.0-preview.2`）：建议在全新虚拟环境中安装体验（`droid-llm-16k --version` 输出 `droid-llm-16k 0.1.0-preview.2`）。
+> 稳定版 [**v0.1.0**](https://github.com/LeeJUNhao791/droid-llm-16k/releases/tag/v0.1.0)：建议在全新虚拟环境中安装（`pip install --no-deps .` 或 `pip install -e .`）；GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致，`droid-llm-16k --version` 输出 `droid-llm-16k 0.1.0`。
 
 ![合成 APK 与日志上的实际 CLI 输出](docs/assets/droid-llm-16k-demo.gif)
 
